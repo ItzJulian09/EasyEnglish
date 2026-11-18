@@ -1,9 +1,4 @@
 <?php
-// =====================================================
-// auth.php
-// Gedeelde code voor login.php en register.php.
-// $isRegister wordt in die bestanden op true/false gezet.
-// =====================================================
 
 require_once __DIR__ . '/includes/functions.php';
 
