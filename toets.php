@@ -9,17 +9,25 @@ if (!$user) {
 $wordList = new WordList();
 $lijst = $wordList->getById($_GET['id']);
 
-// Je mag een openbare lijst of je eigen lijst oefenen
-if (!$lijst || ($lijst['is_public'] == 0 && $lijst['user_id'] != $user['id'])) {
+$magZien = false;
+if ($lijst) {
+    if ($lijst['is_public'] == 1 && $lijst['is_published'] == 1) {
+        $magZien = true;
+    }
+    if ($lijst['user_id'] == $user['id'] || $isAdmin) {
+        $magZien = true;
+    }
+}
+
+if (!$magZien) {
     header('Location: index.php');
     exit;
 }
 
-// 1. Nieuwe toets starten: woorden husselen en in de sessie zetten
 if (isset($_GET['start'])) {
     $woorden = $wordList->getWords($lijst['id']);
     if (count($woorden) == 0) {
-        $_SESSION['melding'] = 'Deze lijst heeft nog geen woorden.';
+        $_SESSION['melding'] = t('Deze lijst heeft nog geen woorden.');
         header('Location: index.php');
         exit;
     }
@@ -37,18 +45,18 @@ if (isset($_GET['start'])) {
     $_SESSION['toets'] = [
         'lijst_id' => $lijst['id'],
         'vragen'   => $vragen,
-        'nummer'   => 0,      // bij welke vraag zijn we
-        'goed'     => 0,      // aantal goede antwoorden
-        'fouten'   => [],     // om aan het eind te laten zien
-        'feedback' => null,   // goed/fout van de huidige vraag
-        'score'    => null,   // wordt ingevuld als de toets klaar is
+        'nummer'   => 0,
+        'goed'     => 0,
+        'fouten'   => [],
+        'status'   => '',
+        'antwoord' => '',
+        'score'    => null,
     ];
 
     header('Location: toets.php?id=' . $lijst['id']);
     exit;
 }
 
-// Geen toets bezig voor deze lijst? Dan opnieuw starten.
 if (!isset($_SESSION['toets']) || $_SESSION['toets']['lijst_id'] != $lijst['id']) {
     header('Location: toets.php?id=' . $lijst['id'] . '&start=1');
     exit;
@@ -56,35 +64,33 @@ if (!isset($_SESSION['toets']) || $_SESSION['toets']['lijst_id'] != $lijst['id']
 
 $toets = $_SESSION['toets'];
 
-// 2. Een knop is ingedrukt
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $huidige = $toets['vragen'][$toets['nummer']];
 
-    // "Controleer Antwoord": hoofdletters en spaties maken niet uit
     if (isset($_POST['controleer'])) {
         $gegeven = trim($_POST['antwoord']);
+        $toets['antwoord'] = $gegeven;
 
         if (strtolower($gegeven) == strtolower(trim($huidige['antwoord']))) {
             $toets['goed']++;
-            $toets['feedback'] = ['soort' => 'goed', 'gegeven' => $gegeven];
+            $toets['status'] = 'goed';
         } else {
             $toets['fouten'][] = ['vraag' => $huidige['vraag'], 'gegeven' => $gegeven, 'antwoord' => $huidige['antwoord']];
-            $toets['feedback'] = ['soort' => 'fout', 'gegeven' => $gegeven];
+            $toets['status'] = 'fout';
         }
     }
 
-    // "Overslaan": telt als fout
     if (isset($_POST['overslaan'])) {
         $toets['fouten'][] = ['vraag' => $huidige['vraag'], 'gegeven' => '-', 'antwoord' => $huidige['antwoord']];
-        $toets['feedback'] = ['soort' => 'overgeslagen', 'gegeven' => ''];
+        $toets['status'] = 'overgeslagen';
+        $toets['antwoord'] = '';
     }
 
-    // "Volgende": naar de volgende vraag
     if (isset($_POST['volgende'])) {
         $toets['nummer']++;
-        $toets['feedback'] = null;
+        $toets['status'] = '';
+        $toets['antwoord'] = '';
 
-        // Laatste vraag gehad? Dan de score opslaan.
         if ($toets['nummer'] == count($toets['vragen'])) {
             $attempt = new Attempt();
             $toets['score'] = $attempt->save($user['id'], $lijst['id'], $toets['goed'], count($toets['vragen']));
@@ -99,7 +105,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 $aantal = count($toets['vragen']);
 $klaar = $toets['score'] !== null;
 
-$titel = 'Typ Toets';
+$titel = t('Typ Toets');
 $actief = 'lijsten';
 include 'includes/header.php';
 ?>
@@ -107,20 +113,19 @@ include 'includes/header.php';
 <main class="focus-content">
 
 <?php if ($klaar) { ?>
-    <!-- Toets is klaar: score laten zien -->
     <div class="typing-card">
         <div class="term-display">
-            <p class="term-label">Toets afgerond - <?= htmlspecialchars($lijst['title']) ?></p>
+            <p class="term-label"><?= t('Toets afgerond') ?> - <?= htmlspecialchars($lijst['title']) ?></p>
             <p class="result-score"><?= $toets['score'] ?>%</p>
-            <p>Je had <?= $toets['goed'] ?> van de <?= $aantal ?> woorden goed.</p>
+            <p><?= t('Je had') ?> <?= $toets['goed'] ?> <?= t('van de') ?> <?= $aantal ?> <?= t('woorden goed.') ?></p>
         </div>
 
         <?php if (count($toets['fouten']) > 0) { ?>
             <table class="data-table">
                 <tr>
-                    <th>Woord</th>
-                    <th>Jouw antwoord</th>
-                    <th>Goede antwoord</th>
+                    <th><?= t('Woord') ?></th>
+                    <th><?= t('Jouw antwoord') ?></th>
+                    <th><?= t('Goede antwoord') ?></th>
                 </tr>
                 <?php foreach ($toets['fouten'] as $fout) { ?>
                     <tr>
@@ -133,62 +138,60 @@ include 'includes/header.php';
         <?php } ?>
 
         <div class="control-row">
-            <a class="btn btn-soft" href="index.php">Naar mijn lijsten</a>
-            <a class="btn btn-primary" href="toets.php?id=<?= $lijst['id'] ?>&start=1">Opnieuw oefenen</a>
+            <a class="btn btn-soft" href="index.php"><?= t('Naar mijn lijsten') ?></a>
+            <a class="btn btn-primary" href="toets.php?id=<?= $lijst['id'] ?>&start=1"><?= t('Opnieuw oefenen') ?></a>
         </div>
     </div>
 
 <?php } else { ?>
     <?php $huidige = $toets['vragen'][$toets['nummer']]; ?>
 
-    <!-- De huidige vraag -->
     <div class="typing-card">
-        <p class="progress-text">Woord <?= $toets['nummer'] + 1 ?> van <?= $aantal ?></p>
+        <p class="progress-text"><?= t('Woord') ?> <?= $toets['nummer'] + 1 ?> <?= t('van') ?> <?= $aantal ?></p>
 
         <div class="term-display">
             <p class="term-label">
-                <?= $lijst['direction'] == 'en-nl' ? 'Vertaal naar het Nederlands' : 'Vertaal naar het Engels' ?>
+                <?= $lijst['direction'] == 'en-nl' ? t('Vertaal naar het Nederlands') : t('Vertaal naar het Engels') ?>
             </p>
             <p class="term"><?= htmlspecialchars($huidige['vraag']) ?></p>
         </div>
 
-        <?php if ($toets['feedback'] == null) { ?>
+        <?php if ($toets['status'] == '') { ?>
             <form method="post" class="typing-form">
-                <input class="answer-input" type="text" name="antwoord" autocomplete="off" placeholder="Typ hier je antwoord..." autofocus>
+                <input class="answer-input" type="text" name="antwoord" autocomplete="off" placeholder="<?= t('Typ hier je antwoord...') ?>" autofocus>
                 <div class="control-row">
-                    <button class="btn btn-soft" type="submit" name="overslaan">Overslaan</button>
-                    <button class="btn btn-primary" type="submit" name="controleer">Controleer Antwoord</button>
+                    <button class="btn btn-soft" type="submit" name="overslaan"><?= t('Overslaan') ?></button>
+                    <button class="btn btn-primary" type="submit" name="controleer"><?= t('Controleer Antwoord') ?></button>
                 </div>
             </form>
         <?php } else { ?>
-            <input class="answer-input" type="text" value="<?= htmlspecialchars($toets['feedback']['gegeven']) ?>" readonly>
+            <input class="answer-input" type="text" value="<?= htmlspecialchars($toets['antwoord']) ?>" readonly>
         <?php } ?>
     </div>
 
-    <?php if ($toets['feedback'] != null) { ?>
-        <!-- Was het goed of fout? -->
+    <?php if ($toets['status'] != '') { ?>
         <form method="post" class="feedback-toast">
-            <?php if ($toets['feedback']['soort'] == 'goed') { ?>
+            <?php if ($toets['status'] == 'goed') { ?>
                 <span class="icon-indicator icon-goed"><img src="assets/icons/check.svg" alt=""></span>
                 <div class="feedback-text">
-                    <p class="feedback-title">Goed zo!</p>
-                    <p>Jouw antwoord: <b><?= htmlspecialchars($toets['feedback']['gegeven']) ?></b></p>
+                    <p class="feedback-title"><?= t('Goed zo!') ?></p>
+                    <p><?= t('Jouw antwoord:') ?> <b><?= htmlspecialchars($toets['antwoord']) ?></b></p>
                 </div>
-            <?php } elseif ($toets['feedback']['soort'] == 'fout') { ?>
+            <?php } elseif ($toets['status'] == 'fout') { ?>
                 <span class="icon-indicator"><img src="assets/icons/alert-circle.svg" alt=""></span>
                 <div class="feedback-text">
-                    <p class="feedback-title">Oeps! Net niet helemaal goed.</p>
-                    <p>Jouw antwoord: <b><?= htmlspecialchars($toets['feedback']['gegeven']) ?></b> - Juiste spelling is: <b><?= htmlspecialchars($huidige['antwoord']) ?></b></p>
+                    <p class="feedback-title"><?= t('Oeps! Net niet helemaal goed.') ?></p>
+                    <p><?= t('Jouw antwoord:') ?> <b><?= htmlspecialchars($toets['antwoord']) ?></b> - <?= t('Juiste spelling is:') ?> <b><?= htmlspecialchars($huidige['antwoord']) ?></b></p>
                 </div>
             <?php } else { ?>
                 <span class="icon-indicator"><img src="assets/icons/alert-circle.svg" alt=""></span>
                 <div class="feedback-text">
-                    <p class="feedback-title">Overgeslagen</p>
-                    <p>Het goede antwoord is: <b><?= htmlspecialchars($huidige['antwoord']) ?></b></p>
+                    <p class="feedback-title"><?= t('Overgeslagen') ?></p>
+                    <p><?= t('Het goede antwoord is:') ?> <b><?= htmlspecialchars($huidige['antwoord']) ?></b></p>
                 </div>
             <?php } ?>
 
-            <button class="btn btn-primary" type="submit" name="volgende" autofocus>Volgende</button>
+            <button class="btn btn-primary" type="submit" name="volgende" autofocus><?= t('Volgende') ?></button>
         </form>
     <?php } ?>
 <?php } ?>

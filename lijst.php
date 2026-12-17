@@ -9,7 +9,6 @@ if (!$user) {
 $wordList = new WordList();
 $lijst = $wordList->getById($_GET['id']);
 
-// Mag je deze lijst zien? Hij moet openbaar zijn, van jou zijn, of je bent beheerder.
 $magZien = false;
 if ($lijst) {
     if ($lijst['is_public'] == 1 && $lijst['is_published'] == 1) {
@@ -25,18 +24,16 @@ if (!$magZien) {
     exit;
 }
 
-// Knop "Opslaan in mijn Bibliotheek"
 if (isset($_POST['opslaan'])) {
     $wordList->copy($lijst['id'], $user['id']);
-    $_SESSION['melding'] = 'De lijst staat nu bij jouw lijsten.';
+    $_SESSION['melding'] = t('De lijst staat nu bij jouw lijsten.');
     header('Location: index.php');
     exit;
 }
 
-// Knop "Toets verwijderen" (alleen beheerder)
 if (isset($_POST['verwijderen']) && $isAdmin) {
     $wordList->deleteAsAdmin($lijst['id']);
-    $_SESSION['melding'] = 'De toets is verwijderd.';
+    $_SESSION['melding'] = t('De toets is verwijderd.');
     header('Location: beheer.php');
     exit;
 }
@@ -51,16 +48,15 @@ include 'includes/header.php';
 <main class="page">
     <a class="breadcrumb" href="index.php#bibliotheek">
         <span class="back-btn"><img src="assets/icons/arrow-left.svg" alt=""></span>
-        Terug naar Bibliotheek
+        <?= t('Terug naar Bibliotheek') ?>
     </a>
 
     <div class="detail-split">
-        <!-- Links: informatie over de lijst -->
         <div class="meta-column">
             <div class="card card-dark-border">
                 <div>
                     <h1 class="detail-title"><?= htmlspecialchars($lijst['title']) ?></h1>
-                    <p>Gemaakt door <b><?= htmlspecialchars($lijst['full_name']) ?></b></p>
+                    <p><?= t('Gemaakt door') ?> <b><?= htmlspecialchars($lijst['full_name']) ?></b></p>
                 </div>
 
                 <?php if ($lijst['description']) { ?>
@@ -68,38 +64,37 @@ include 'includes/header.php';
                 <?php } ?>
 
                 <div class="stats-row">
-                    <strong><?= $lijst['word_count'] ?></strong> woorden
+                    <strong><?= $lijst['word_count'] ?></strong> <?= t('woorden') ?>
                 </div>
 
-                <a class="btn btn-dark" href="toets.php?id=<?= $lijst['id'] ?>&start=1">Start Toets (Typen)</a>
+                <a class="btn btn-dark" href="toets.php?id=<?= $lijst['id'] ?>&start=1"><?= t('Start Toets (Typen)') ?></a>
 
                 <?php if ($lijst['user_id'] != $user['id']) { ?>
                     <form method="post">
                         <button class="btn btn-outline-dark" type="submit" name="opslaan">
-                            <img src="assets/icons/plus-small.svg" alt=""> Opslaan in mijn Bibliotheek
+                            <img src="assets/icons/plus-small.svg" alt=""> <?= t('Opslaan in mijn Bibliotheek') ?>
                         </button>
                     </form>
                 <?php } ?>
 
                 <?php if ($isAdmin) { ?>
-                    <form method="post" onsubmit="return confirm('Weet je zeker dat je deze toets wilt verwijderen?');">
+                    <form method="post" onsubmit="return confirm('<?= t('Weet je zeker dat je deze toets wilt verwijderen?') ?>');">
                         <button class="btn btn-soft btn-block" type="submit" name="verwijderen">
-                            <img src="assets/icons/trash.svg" alt=""> Toets verwijderen (beheerder)
+                            <img src="assets/icons/trash.svg" alt=""> <?= t('Toets verwijderen (beheerder)') ?>
                         </button>
                     </form>
                 <?php } ?>
             </div>
         </div>
 
-        <!-- Rechts: de woorden -->
         <div class="words-column">
             <div class="card card-dark-border">
-                <h2 class="card-title">Woorden (<?= count($woorden) ?>)</h2>
+                <h2 class="card-title"><?= t('Woorden') ?> (<?= count($woorden) ?>)</h2>
 
                 <table class="data-table">
                     <tr>
-                        <th>Nederlands Woord / Uitdrukking</th>
-                        <th>Engelse Vertaling</th>
+                        <th><?= t('Nederlands Woord / Uitdrukking') ?></th>
+                        <th><?= t('Engelse Vertaling') ?></th>
                     </tr>
                     <?php foreach ($woorden as $woord) { ?>
                         <tr>

@@ -17,26 +17,26 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $andereUser = $userClass->getByEmail($email);
 
     if ($naam == '' || $email == '') {
-        $fout = 'Vul je naam en e-mailadres in.';
+        $fout = t('Vul je naam en e-mailadres in.');
     } elseif ($andereUser && $andereUser['id'] != $user['id']) {
-        $fout = 'Dit e-mailadres is al in gebruik.';
+        $fout = t('Dit e-mailadres is al in gebruik.');
     } else {
         $userClass->update($user['id'], $naam, $email, $openbaar);
-        $_SESSION['melding'] = 'Je instellingen zijn opgeslagen.';
+        $_SESSION['melding'] = t('Je instellingen zijn opgeslagen.');
         header('Location: instellingen.php');
         exit;
     }
 }
 
-$titel = 'Instellingen';
+$titel = t('Instellingen');
 $actief = '';
 include 'includes/header.php';
 ?>
 
 <main class="page">
     <div class="title-area">
-        <h1>Instellingen</h1>
-        <p>Beheer je accountgegevens en privacyvoorkeuren.</p>
+        <h1><?= t('Instellingen') ?></h1>
+        <p><?= t('Beheer je accountgegevens en privacyvoorkeuren.') ?></p>
     </div>
 
     <?php toonMelding(); ?>
@@ -47,25 +47,25 @@ include 'includes/header.php';
 
     <form method="post" class="forms-column">
         <div class="card">
-            <h2 class="card-title">Accountgegevens</h2>
+            <h2 class="card-title"><?= t('Accountgegevens') ?></h2>
             <div class="field-row">
                 <label class="field">
-                    <span class="field-label">Volledige Naam</span>
+                    <span class="field-label"><?= t('Volledige Naam') ?></span>
                     <input class="input input-small" type="text" name="naam" value="<?= htmlspecialchars($user['full_name']) ?>" required>
                 </label>
                 <label class="field">
-                    <span class="field-label">E-mailadres</span>
+                    <span class="field-label"><?= t('E-mailadres') ?></span>
                     <input class="input input-small" type="email" name="email" value="<?= htmlspecialchars($user['email']) ?>" required>
                 </label>
             </div>
         </div>
 
         <div class="card">
-            <h2 class="card-title">Voorkeuren</h2>
+            <h2 class="card-title"><?= t('Voorkeuren') ?></h2>
             <div class="field">
-                <span class="field-label">Zichtbaarheid Nieuwe Toetsen</span>
+                <span class="field-label"><?= t('Zichtbaarheid Nieuwe Toetsen') ?></span>
                 <label class="switch-row">
-                    <span class="switch-label"><img src="assets/icons/globe.svg" alt=""> Nieuwe woordenlijsten standaard openbaar maken</span>
+                    <span class="switch-label"><img src="assets/icons/globe.svg" alt=""> <?= t('Nieuwe woordenlijsten standaard openbaar maken') ?></span>
                     <input type="checkbox" name="openbaar" class="switch-input" <?= $user['default_public'] ? 'checked' : '' ?>>
                     <span class="switch"></span>
                 </label>
@@ -73,8 +73,8 @@ include 'includes/header.php';
         </div>
 
         <div class="builder-footer">
-            <a class="btn btn-outline" href="logout.php"><img src="assets/icons/trash-logout.svg" alt=""> Uitloggen</a>
-            <button class="btn btn-primary" type="submit">Instellingen Opslaan</button>
+            <a class="btn btn-outline" href="logout.php"><img src="assets/icons/trash-logout.svg" alt=""> <?= t('Uitloggen') ?></a>
+            <button class="btn btn-primary" type="submit"><?= t('Instellingen Opslaan') ?></button>
         </div>
     </form>
 </main>

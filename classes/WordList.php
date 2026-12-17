@@ -9,7 +9,6 @@ class WordList
         $this->db = Database::connect();
     }
 
-    // Eén lijst ophalen, met de naam van de maker en het aantal woorden
     public function getById($id)
     {
         $stmt = $this->db->prepare('
@@ -23,7 +22,6 @@ class WordList
         return $stmt->fetch();
     }
 
-    // Mijn eigen lijsten, met de laatste score en wanneer ik voor het laatst heb geoefend
     public function getMyLists($userId)
     {
         $stmt = $this->db->prepare('
@@ -40,7 +38,6 @@ class WordList
         return $stmt->fetchAll();
     }
 
-    
     public function getPublicLists($zoek, $sorteer)
     {
         $sql = '
@@ -64,7 +61,6 @@ class WordList
         return $stmt->fetchAll();
     }
 
-    
     public function getAllLists($zoek)
     {
         $stmt = $this->db->prepare('
@@ -86,7 +82,6 @@ class WordList
         return $stmt->fetchAll();
     }
 
-    
     public function create($userId, $titel, $omschrijving, $categorie, $richting, $openbaar, $gepubliceerd)
     {
         $stmt = $this->db->prepare('
@@ -107,7 +102,6 @@ class WordList
         $stmt->execute([$titel, $omschrijving, $categorie, $richting, $openbaar, $gepubliceerd, $id]);
     }
 
-    
     public function saveWords($listId, $woorden)
     {
         $stmt = $this->db->prepare('DELETE FROM words WHERE list_id = ?');
@@ -121,7 +115,6 @@ class WordList
         }
     }
 
-    
     public function delete($id, $userId)
     {
         $stmt = $this->db->prepare('DELETE FROM word_lists WHERE id = ? AND user_id = ?');
@@ -134,7 +127,6 @@ class WordList
         $stmt->execute([$id]);
     }
 
-    
     public function copy($id, $userId)
     {
         $lijst = $this->getById($id);

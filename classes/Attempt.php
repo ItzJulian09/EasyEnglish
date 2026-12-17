@@ -1,6 +1,5 @@
 <?php
 
-
 class Attempt
 {
     private $db;
@@ -10,7 +9,6 @@ class Attempt
         $this->db = Database::connect();
     }
 
-   
     public function save($userId, $listId, $goed, $totaal)
     {
         $score = round($goed / $totaal * 100);
@@ -19,7 +17,6 @@ class Attempt
         $stmt->execute([$userId, $listId, $goed, $totaal, $score]);
         return $score;
     }
-
 
     public function getForUser($userId, $zoek)
     {
@@ -34,7 +31,6 @@ class Attempt
         return $stmt->fetchAll();
     }
 
-    
     public function getBest($userId)
     {
         $stmt = $this->db->prepare('

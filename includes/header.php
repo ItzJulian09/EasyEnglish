@@ -1,7 +1,5 @@
 <?php
-// Voor je dit bestand include, zet je $titel en $actief (welk menu-item onderstreept is)
 
-// Voorletters voor het rondje rechtsboven, bijv. "Sven de Vries" wordt "SV"
 $voorletters = '';
 if ($user) {
     $delen = explode(' ', $user['full_name']);
@@ -12,7 +10,7 @@ if ($user) {
 }
 ?>
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="<?= $taal ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -31,18 +29,26 @@ if ($user) {
         <span class="brand-name">Easy English</span>
     </a>
 
-    <?php if ($user) { ?>
-        <nav class="main-nav">
-            <a href="index.php" class="<?= $actief == 'lijsten' ? 'active' : '' ?>">Mijn lijsten</a>
-            <a href="toetsbouwer.php" class="<?= $actief == 'bouwer' ? 'active' : '' ?>">Toets bouwer</a>
-            <a href="voortgang.php" class="<?= $actief == 'voortgang' ? 'active' : '' ?>">Voortgang</a>
+    <nav class="main-nav">
+        <?php if ($user) { ?>
+            <a href="index.php" class="<?= $actief == 'lijsten' ? 'active' : '' ?>"><?= t('Mijn lijsten') ?></a>
+            <a href="toetsbouwer.php" class="<?= $actief == 'bouwer' ? 'active' : '' ?>"><?= t('Toets bouwer') ?></a>
+            <a href="voortgang.php" class="<?= $actief == 'voortgang' ? 'active' : '' ?>"><?= t('Voortgang') ?></a>
             <?php if ($isAdmin) { ?>
-                <a href="beheer.php" class="<?= $actief == 'beheer' ? 'active' : '' ?>">Beheer</a>
+                <a href="beheer.php" class="<?= $actief == 'beheer' ? 'active' : '' ?>"><?= t('Beheer') ?></a>
             <?php } ?>
-        </nav>
+        <?php } ?>
+    </nav>
 
-        <div class="header-right">
-            <a class="avatar" href="instellingen.php" title="Instellingen"><?= htmlspecialchars($voorletters) ?></a>
-        </div>
-    <?php } ?>
+    <div class="header-right">
+        <?php if ($taal == 'nl') { ?>
+            <a class="taal-knop" href="taal.php?taal=en" title="English">EN</a>
+        <?php } else { ?>
+            <a class="taal-knop" href="taal.php?taal=nl" title="Nederlands">NL</a>
+        <?php } ?>
+
+        <?php if ($user) { ?>
+            <a class="avatar" href="instellingen.php" title="<?= t('Instellingen') ?>"><?= htmlspecialchars($voorletters) ?></a>
+        <?php } ?>
+    </div>
 </header>

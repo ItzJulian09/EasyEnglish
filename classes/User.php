@@ -23,7 +23,6 @@ class User
         return $stmt->fetch();
     }
 
-    
     public function login($email, $wachtwoord)
     {
         $user = $this->getByEmail($email);

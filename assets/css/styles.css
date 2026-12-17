@@ -1,4 +1,3 @@
-/* Kleuren uit het Figma-ontwerp */
 :root {
     --rood: #c63a3a;
     --donkerrood: #960000;
@@ -47,8 +46,6 @@ button {
 img {
     display: block;
 }
-
-/* ---------- Header ---------- */
 
 .topbar {
     display: grid;
@@ -99,6 +96,23 @@ img {
 .header-right {
     display: flex;
     justify-content: flex-end;
+    align-items: center;
+    gap: 16px;
+}
+
+.taal-knop {
+    padding: 6px 10px;
+    border: 1px solid white;
+    border-radius: 6px;
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.taal-knop:hover {
+    background: white;
+    color: var(--rood);
 }
 
 .avatar {
@@ -114,8 +128,6 @@ img {
     font-weight: 700;
     text-decoration: none;
 }
-
-/* ---------- Algemeen ---------- */
 
 .page {
     display: flex;
@@ -209,8 +221,6 @@ img {
     font-weight: 600;
 }
 
-/* ---------- Knoppen ---------- */
-
 .btn {
     display: inline-flex;
     align-items: center;
@@ -280,8 +290,6 @@ img {
     border: 1px solid var(--rood);
 }
 
-/* ---------- Formulieren ---------- */
-
 .form-stack {
     display: flex;
     flex-direction: column;
@@ -333,7 +341,6 @@ img {
     accent-color: var(--donkerrood);
 }
 
-/* Twee keuzes naast elkaar (NL → EN / EN → NL) */
 .segmented {
     display: flex;
     padding: 4px;
@@ -364,7 +371,6 @@ img {
     font-weight: 700;
 }
 
-/* Aan/uit-knop */
 .switch-row {
     display: flex;
     align-items: center;
@@ -415,7 +421,6 @@ img {
     left: 20px;
 }
 
-/* Zoekveld */
 .search-input {
     display: flex;
     flex: 1;
@@ -433,8 +438,6 @@ img {
     outline: none;
     font-size: 14px;
 }
-
-/* ---------- Home: mijn lijsten ---------- */
 
 .section-my-lists,
 .section-public {
@@ -508,8 +511,6 @@ img {
 .meta-text {
     font-size: 12px;
 }
-
-/* ---------- Home: bibliotheek ---------- */
 
 .section-public {
     padding-top: 20px;
@@ -589,8 +590,6 @@ img {
     border-top: 1px solid var(--donkerrood);
 }
 
-/* ---------- Inloggen en registreren ---------- */
-
 .auth-page {
     display: flex;
     justify-content: center;
@@ -646,8 +645,6 @@ img {
     font-weight: 600;
     text-decoration: none;
 }
-
-/* ---------- Toets bouwer en lijst-details ---------- */
 
 .builder-layout,
 .detail-split {
@@ -735,8 +732,6 @@ img {
     font-size: 20px;
 }
 
-/* ---------- Tabellen ---------- */
-
 .data-table {
     width: 100%;
     border-collapse: collapse;
@@ -767,8 +762,6 @@ img {
     color: var(--bruin);
 }
 
-/* ---------- Voortgang ---------- */
-
 .kpi-card {
     gap: 12px;
     padding: 24px;
@@ -785,16 +778,12 @@ img {
     font-weight: 800;
 }
 
-/* ---------- Instellingen ---------- */
-
 .forms-column {
     display: flex;
     flex-direction: column;
     gap: 24px;
     max-width: 808px;
 }
-
-/* ---------- Typ-toets ---------- */
 
 .focus-content {
     display: flex;
@@ -911,8 +900,6 @@ img {
     font-weight: 700;
 }
 
-/* ---------- Footer ---------- */
-
 .site-footer {
     display: flex;
     flex-direction: column;
@@ -960,7 +947,6 @@ img {
 }
 
 .footer-col a,
-.footer-legal a,
 .footer-bottom {
     color: var(--bruin);
     font-size: 14px;
@@ -972,13 +958,6 @@ img {
     justify-content: space-between;
     font-size: 13px;
 }
-
-.footer-legal {
-    display: flex;
-    gap: 16px;
-}
-
-/* ---------- Kleine schermen (tablet en telefoon) ---------- */
 
 @media (max-width: 1000px) {
     .page,

@@ -17,25 +17,23 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     $userClass = new User();
 
-    // Controleren of alles goed is ingevuld
     if ($naam == '' || $email == '') {
-        $fout = 'Vul je naam en e-mailadres in.';
+        $fout = t('Vul je naam en e-mailadres in.');
     } elseif (strlen($wachtwoord) < 8) {
-        $fout = 'Je wachtwoord moet minimaal 8 tekens hebben.';
+        $fout = t('Je wachtwoord moet minimaal 8 tekens hebben.');
     } elseif (!isset($_POST['akkoord'])) {
-        $fout = 'Je moet akkoord gaan met de voorwaarden.';
+        $fout = t('Je moet akkoord gaan met de voorwaarden.');
     } elseif ($userClass->getByEmail($email)) {
-        $fout = 'Dit e-mailadres is al in gebruik.';
+        $fout = t('Dit e-mailadres is al in gebruik.');
     } else {
-        // Account aanmaken en meteen inloggen
         $_SESSION['user_id'] = $userClass->register($naam, $email, $wachtwoord);
-        $_SESSION['melding'] = 'Welkom bij EasyEnglish! Maak je eerste woordenlijst aan.';
+        $_SESSION['melding'] = t('Welkom bij EasyEnglish! Maak je eerste woordenlijst aan.');
         header('Location: index.php');
         exit;
     }
 }
 
-$titel = 'Registreren';
+$titel = t('Registreren');
 $actief = '';
 include 'includes/header.php';
 ?>
@@ -43,8 +41,8 @@ include 'includes/header.php';
 <main class="auth-page">
     <div class="auth-card auth-card-wide">
         <div class="card-header-center">
-            <h1>Account aanmaken</h1>
-            <p>Begin direct met het bouwen van jouw Engelse woordenschat</p>
+            <h1><?= t('Account aanmaken') ?></h1>
+            <p><?= t('Begin direct met het bouwen van jouw Engelse woordenschat') ?></p>
         </div>
 
         <?php if ($fout != '') { ?>
@@ -53,28 +51,28 @@ include 'includes/header.php';
 
         <form method="post" class="form-stack">
             <label class="field">
-                <span class="field-label">Volledige naam</span>
-                <input class="input" type="text" name="naam" value="<?= htmlspecialchars($naam) ?>" placeholder="bijv. Sven de Vries" required>
+                <span class="field-label"><?= t('Volledige naam') ?></span>
+                <input class="input" type="text" name="naam" value="<?= htmlspecialchars($naam) ?>" placeholder="<?= t('bijv. Sven de Vries') ?>" required>
             </label>
 
             <label class="field">
-                <span class="field-label">E-mailadres</span>
-                <input class="input" type="email" name="email" value="<?= htmlspecialchars($email) ?>" placeholder="bijv. sven@voorbeeld.nl" required>
+                <span class="field-label"><?= t('E-mailadres') ?></span>
+                <input class="input" type="email" name="email" value="<?= htmlspecialchars($email) ?>" placeholder="<?= t('bijv. sven@voorbeeld.nl') ?>" required>
             </label>
 
             <label class="field">
-                <span class="field-label">Wachtwoord</span>
-                <input class="input" type="password" name="wachtwoord" placeholder="Minimaal 8 tekens" minlength="8" required>
+                <span class="field-label"><?= t('Wachtwoord') ?></span>
+                <input class="input" type="password" name="wachtwoord" placeholder="<?= t('Minimaal 8 tekens') ?>" minlength="8" required>
             </label>
 
             <label class="checkbox-row">
                 <input type="checkbox" name="akkoord" required>
-                <span>Ik ga akkoord met de <b>Algemene Voorwaarden</b> en het <b>Privacybeleid</b> van EasyEnglish.</span>
+                <span><?= t('Ik ga akkoord met de') ?> <b><?= t('Algemene Voorwaarden') ?></b> <?= t('en het') ?> <b><?= t('Privacybeleid') ?></b> <?= t('van EasyEnglish.') ?></span>
             </label>
 
             <div class="auth-actions">
-                <button class="btn btn-primary" type="submit">Account Aanmaken</button>
-                <p class="auth-switch">Heb je al een account? <a href="login.php">Inloggen</a></p>
+                <button class="btn btn-primary" type="submit"><?= t('Account Aanmaken') ?></button>
+                <p class="auth-switch"><?= t('Heb je al een account?') ?> <a href="login.php"><?= t('Inloggen') ?></a></p>
             </div>
         </form>
     </div>

@@ -1,7 +1,6 @@
 <?php
 require 'includes/init.php';
 
-
 if ($user) {
     header('Location: index.php');
     exit;
@@ -22,11 +21,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         header('Location: index.php');
         exit;
     } else {
-        $fout = 'E-mailadres of wachtwoord is niet juist.';
+        $fout = t('E-mailadres of wachtwoord is niet juist.');
     }
 }
 
-$titel = 'Inloggen';
+$titel = t('Inloggen');
 $actief = '';
 include 'includes/header.php';
 ?>
@@ -34,8 +33,8 @@ include 'includes/header.php';
 <main class="auth-page">
     <div class="auth-card">
         <div class="card-header-center">
-            <h1>Inloggen bij EasyEnglish</h1>
-            <p>Leer Engels in je eigen tempo</p>
+            <h1><?= t('Inloggen bij EasyEnglish') ?></h1>
+            <p><?= t('Leer Engels in je eigen tempo') ?></p>
         </div>
 
         <?php if ($fout != '') { ?>
@@ -44,18 +43,18 @@ include 'includes/header.php';
 
         <form method="post" class="form-stack">
             <label class="field">
-                <span class="field-label">E-mailadres</span>
+                <span class="field-label"><?= t('E-mailadres') ?></span>
                 <input class="input" type="email" name="email" value="<?= htmlspecialchars($email) ?>" placeholder="naam.achternaam@gmail.com" required>
             </label>
 
             <label class="field">
-                <span class="field-label">Wachtwoord</span>
+                <span class="field-label"><?= t('Wachtwoord') ?></span>
                 <input class="input" type="password" name="wachtwoord" required>
             </label>
 
             <div class="auth-actions">
-                <button class="btn btn-primary" type="submit">Inloggen</button>
-                <p class="auth-switch">Nog geen account? <a href="register.php">Registreren</a></p>
+                <button class="btn btn-primary" type="submit"><?= t('Inloggen') ?></button>
+                <p class="auth-switch"><?= t('Nog geen account?') ?> <a href="register.php"><?= t('Registreren') ?></a></p>
             </div>
         </form>
     </div>
