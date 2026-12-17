@@ -1,5 +1,5 @@
 <?php
-require 'includes/init.php';
+require '../includes/init.php';
 
 if (!$user) {
     header('Location: login.php');
@@ -42,7 +42,7 @@ $woorden = $wordList->getWords($lijst['id']);
 
 $titel = $lijst['title'];
 $actief = 'lijsten';
-include 'includes/header.php';
+include '../includes/header.php';
 ?>
 
 <main class="page">
@@ -108,4 +108,4 @@ include 'includes/header.php';
     </div>
 </main>
 
-<?php include 'includes/footer.php'; ?>
+<?php include '../includes/footer.php'; ?>

@@ -1,5 +1,5 @@
 <?php
-require 'includes/init.php';
+require '../includes/init.php';
 
 if (!$user) {
     header('Location: login.php');
@@ -29,7 +29,7 @@ $openbareLijsten = $wordList->getPublicLists($zoek, $sorteer);
 
 $titel = t('Mijn lijsten');
 $actief = 'lijsten';
-include 'includes/header.php';
+include '../includes/header.php';
 ?>
 
 <main class="page page-home">
@@ -142,4 +142,4 @@ include 'includes/header.php';
     </section>
 </main>
 
-<?php include 'includes/footer.php'; ?>
+<?php include '../includes/footer.php'; ?>

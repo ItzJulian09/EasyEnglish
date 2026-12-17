@@ -1,5 +1,5 @@
 <?php
-require 'includes/init.php';
+require '../includes/init.php';
 
 if (!$user) {
     header('Location: login.php');
@@ -17,7 +17,7 @@ $pogingen = $attempt->getForUser($user['id'], $zoek);
 
 $titel = t('Voortgang');
 $actief = 'voortgang';
-include 'includes/header.php';
+include '../includes/header.php';
 ?>
 
 <main class="page">
@@ -62,4 +62,4 @@ include 'includes/header.php';
     </div>
 </main>
 
-<?php include 'includes/footer.php'; ?>
+<?php include '../includes/footer.php'; ?>

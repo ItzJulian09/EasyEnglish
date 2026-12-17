@@ -1,5 +1,5 @@
 <?php
-require 'includes/init.php';
+require '../includes/init.php';
 
 if (!$isAdmin) {
     header('Location: index.php');
@@ -23,7 +23,7 @@ $lijsten = $wordList->getAllLists($zoek);
 
 $titel = t('Beheer');
 $actief = 'beheer';
-include 'includes/header.php';
+include '../includes/header.php';
 ?>
 
 <main class="page">
@@ -80,4 +80,4 @@ include 'includes/header.php';
     </div>
 </main>
 
-<?php include 'includes/footer.php'; ?>
+<?php include '../includes/footer.php'; ?>

@@ -1,5 +1,5 @@
 <?php
-require 'includes/init.php';
+require '../includes/init.php';
 
 if (!$user) {
     header('Location: login.php');
@@ -107,7 +107,7 @@ $klaar = $toets['score'] !== null;
 
 $titel = t('Typ Toets');
 $actief = 'lijsten';
-include 'includes/header.php';
+include '../includes/header.php';
 ?>
 
 <main class="focus-content">
@@ -198,4 +198,4 @@ include 'includes/header.php';
 
 </main>
 
-<?php include 'includes/footer.php'; ?>
+<?php include '../includes/footer.php'; ?>

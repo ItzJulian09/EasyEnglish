@@ -1,5 +1,5 @@
 <?php
-require 'includes/init.php';
+require '../includes/init.php';
 
 if (!$user) {
     header('Location: login.php');
@@ -91,7 +91,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
 $titel = t('Toets bouwer');
 $actief = 'bouwer';
-include 'includes/header.php';
+include '../includes/header.php';
 ?>
 
 <main class="page">
@@ -208,4 +208,4 @@ include 'includes/header.php';
     }
 </script>
 
-<?php include 'includes/footer.php'; ?>
+<?php include '../includes/footer.php'; ?>

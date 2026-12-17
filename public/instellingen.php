@@ -1,5 +1,5 @@
 <?php
-require 'includes/init.php';
+require '../includes/init.php';
 
 if (!$user) {
     header('Location: login.php');
@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
 $titel = t('Instellingen');
 $actief = '';
-include 'includes/header.php';
+include '../includes/header.php';
 ?>
 
 <main class="page">
@@ -79,4 +79,4 @@ include 'includes/header.php';
     </form>
 </main>
 
-<?php include 'includes/footer.php'; ?>
+<?php include '../includes/footer.php'; ?>
